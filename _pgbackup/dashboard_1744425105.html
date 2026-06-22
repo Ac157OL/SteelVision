@@ -1,0 +1,30 @@
+<!DOCTYPE html> 
+<html lang="zh"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <title>仪表板</title>         
+        <link href="css/theme.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="styles.css"> 
+    </head>     
+    <body> 
+        <div class="container dashboard"> 
+            <div class="left-panel"> 
+                <h2>欢迎，<span id="user-display"></span></h2> 
+                <input type="file" id="photo-upload" accept="image/*"> 
+                <button onclick="uploadPhoto()">上传照片</button>                 
+                <h3>我的照片</h3> 
+                <ul id="photo-list"></ul>                 
+                <button onclick="deletePhoto()">删除选中照片</button>                 
+                <button onclick="detectPhoto()">检测选中照片</button>                 
+            </div>             
+            <div class="right-panel"> 
+                <div class="result"> 
+                    <h3>检测结果</h3> 
+                    <img id="original-img" src="" alt="原始图片"> 
+                    <img id="processed-img" src="" alt="处理后图片"> 
+                </div>                 
+            </div>             
+        </div>         
+        <script src="scripts.js"></script>         
+    </body>     
+</html>

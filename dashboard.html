@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>仪表板</title>
+    <link href="css/theme.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container dashboard">
+        <div class="left-panel">
+            <!-- 用户信息栏 -->
+            <div class="user-bar">
+                <h2>欢迎，<span id="user-display"></span></h2>
+                <button class="backup-list-btn" onclick="window.location.href='backup.html'">查看备份</button>
+                <button class="logout-btn" onclick="logout()">退出</button>
+            </div>
+            <input type="file" id="photo-upload" accept="image/*">
+            <button class="upload-btn" onclick="uploadPhoto()">上传照片</button>
+            <h3>我的照片</h3>
+            <div class="photo-preview">
+                <button onclick="prevPhoto()" class="nav-button"><</button>
+                <img id="preview-img" src="" alt="预览图片" data-id="">
+                <button onclick="nextPhoto()" class="nav-button">></button>
+            </div>
+            <div class="button-group">
+                <button onclick="deletePhoto()">删除选中照片</button>
+                <button onclick="detectPhoto()">检测选中照片</button>
+                <button onclick="generateReport()">生成报告</button>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="result">
+                <h3>检测结果</h3>
+                <img id="original-img" src="" alt="原始图片">
+                <img id="processed-img" src="" alt="处理后图片">
+                <div class="modelradio-group">
+                    <label>
+                        <input type="radio" name="model-option" value="all" checked> all
+                    </label>
+                    <label>
+                        <input type="radio" name="model-option" value="model1"> model1
+                    </label>
+                    <label>
+                        <input type="radio" name="model-option" value="model2"> model2
+                    </label>
+                    <label>
+                        <input type="radio" name="model-option" value="model3"> model3
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>

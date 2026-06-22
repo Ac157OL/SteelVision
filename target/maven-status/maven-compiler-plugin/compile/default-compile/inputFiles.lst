@@ -1,0 +1,10 @@
+/home/linzc/GC_app/src/main/java/com/gcapp/ApiController.java
+/home/linzc/GC_app/src/main/java/com/gcapp/DatabaseInitializer.java
+/home/linzc/GC_app/src/main/java/com/gcapp/DetectionMetrics.java
+/home/linzc/GC_app/src/main/java/com/gcapp/DetectionResult.java
+/home/linzc/GC_app/src/main/java/com/gcapp/GcAppApplication.java
+/home/linzc/GC_app/src/main/java/com/gcapp/ImageData.java
+/home/linzc/GC_app/src/main/java/com/gcapp/ModelDetectionService.java
+/home/linzc/GC_app/src/main/java/com/gcapp/PageController.java
+/home/linzc/GC_app/src/main/java/com/gcapp/PhotoRepository.java
+/home/linzc/GC_app/src/main/java/com/gcapp/WebConfig.java

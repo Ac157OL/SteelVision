@@ -1,0 +1,437 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0px;
+    color: #ffffff;
+    text-align: center;
+    background-image: url('backround1.jpg');
+    border-top-width: 0px;
+}
+
+.container {
+    padding: 60px;
+    border-radius: 40px;
+    width: 550px;
+    font-weight: normal;
+    background-color: rgba(1, 1, 1, 0.35);
+    background-attachment: local;
+}
+
+input,
+button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 8px;
+}
+
+button {
+    background-color: #415e74;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0080ff;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 5px;
+    cursor: pointer;
+}
+
+.container p a {
+    color: #7fa8d1;
+}
+
+/* 仪表板专用布局 */
+.container.dashboard {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    padding: 40px;
+    width: 80%;
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: rgba(1, 1, 1, 0.35);
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.container.dashboard .left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.container.dashboard .right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container.dashboard .result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 80%;
+    text-align: center;
+}
+
+.container.dashboard #preview-img,
+.container.dashboard #original-img,
+.container.dashboard #processed-img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    min-height: 250px;
+    border: 10px solid #545561;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    background-color: #f0f0f07a;
+}
+
+.container.dashboard .photo-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.container.dashboard .nav-button {
+    padding: 5px;
+    font-size: 16px;
+    min-width: 30px;
+    border-radius: 50%;
+    background-color: #415e74;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.container.dashboard .nav-button:hover {
+    background-color: #0080ff;
+}
+
+.container.dashboard .button-group {
+    display: flex;
+    gap: 100px;
+    justify-content: flex-start;
+    margin: 10px auto;
+}
+
+.container.dashboard .upload-btn {
+    width: 100px;
+    padding: 10px 10px;
+    margin: 10px auto;
+}
+
+.container.dashboard button {
+    padding: 15px 10px;
+    font-size: 14px;
+    width: auto;
+    min-width: 20px;
+}
+
+.modelradio-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.container.dashboard .user-bar {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+}
+
+.container.dashboard .user-bar h2 {
+    margin: 0;
+    font-size: 1.5em;
+    flex-grow: 1;
+}
+
+.container.dashboard .backup-list-btn,
+.container.dashboard .logout-btn {
+    margin-left: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+/* 报告页面样式 */
+.container.report {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px;
+    width: 80%;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: rgba(1, 1, 1, 0.35);
+    border-radius: 20px;
+    box-sizing: border-box;
+    min-height: auto;
+}
+
+.container.report .report-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.container.report .back-btn,
+.container.report .backup-btn {
+    width: 150px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.container.report #report-name {
+    flex-grow: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.container.report .report-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.container.report .report-table-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.container.report table {
+    flex: 1;
+    width: 50%;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.container.report th,
+.container.report td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.container.report th {
+    background-color: #415e74;
+}
+
+.container.report td {
+    background-color: transparent;
+}
+
+.container.report .original-image-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container.report #report-original-img {
+    max-width: 100%;
+    width: 300px;
+    height: auto;
+    min-height: 200px;
+    border: 10px solid #545561;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    background-color: #f0f0f07a;
+}
+
+.container.report .image-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    justify-items: center;
+}
+
+.container.report .image-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container.report #report-processed-all,
+.container.report #report-processed-model1,
+.container.report #report-processed-model2,
+.container.report #report-processed-model3 {
+    max-width: 100%;
+    width: 300px;
+    height: auto;
+    min-height: 200px;
+    border: 10px solid #545561;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    background-color: #f0f0f07a;
+}
+
+/* 备份页面样式 */
+.container.backup {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    padding: 40px;
+    width: 80%;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: rgba(1, 1, 1, 0.35);
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.container.backup .left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.container.backup .right-panel {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container.backup .report-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.container.backup .report-table-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.container.backup table {
+    flex: 1;
+    width: 50%;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.container.backup th,
+.container.backup td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.container.backup th {
+    background-color: #415e74;
+}
+
+.container.backup td {
+    background-color: transparent;
+}
+
+.container.backup .original-image-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container.backup #report-original-img {
+    max-width: 100%;
+    width: 300px;
+    height: auto;
+    min-height: 200px;
+    border: 10px solid #545561;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    background-color: #f0f0f07a;
+}
+
+.container.backup .image-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    justify-items: center;
+}
+
+.container.backup .image-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container.backup #report-processed-all,
+.container.backup #report-processed-model1,
+.container.backup #report-processed-model2,
+.container.backup #report-processed-model3 {
+    max-width: 100%;
+    width: 300px;
+    height: auto;
+    min-height: 200px;
+    border: 10px solid #545561;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    background-color: #f0f0f07a;
+}
+
+.container.backup #report-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.container.backup #report-list li {
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.container.backup #report-list li:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.container.backup .user-bar {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+}
+
+.container.backup .user-bar h2 {
+    margin: 0;
+    font-size: 1.5em;
+    flex-grow: 1;
+}
+
+.container.backup .back-btn {
+    width: 150px;
+    padding: 10px;
+    border-radius: 5px;
+}

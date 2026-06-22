@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+        <meta charset="UTF-8">
+        <title>仪表板</title>
+        <link href="css/theme.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div class="container dashboard">
+            <div class="left-panel">
+                <h2>欢迎，<span id="user-display"></span></h2>
+                <input type="file" id="photo-upload" accept="image/*">
+                <button class="upload-btn" onclick="uploadPhoto()">上传照片</button>
+                <h3>我的照片</h3>
+                <div class="photo-preview">
+                    <button onclick="prevPhoto()" class="nav-button">&lt;</button>
+                    <img id="preview-img" src="" alt="预览图片" data-id="">
+                    <button onclick="nextPhoto()" class="nav-button">&gt;</button>
+                </div>
+                <div class="button-group">
+                    <button onclick="deletePhoto()">删除选中照片</button>
+                    <button onclick="detectPhoto()">检测选中照片</button>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div class="result">
+                    <h3>检测结果</h3>
+                    <div class="image-container">
+                        <img id="original-img" src="" alt="原始图片">
+                        <img id="processed-img" src="" alt="处理后图片">
+                    </div>
+                    <div class="model-buttons">
+                        <button class="model-btn" onclick="switchModel('all')">All</button>
+                        <button class="model-btn" onclick="switchModel('model1')">1</button>
+                        <button class="model-btn" onclick="switchModel('model2')">2</button>
+                        <button class="model-btn" onclick="switchModel('model3')">3</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="scripts.js"></script>
+    </body>
+</html>

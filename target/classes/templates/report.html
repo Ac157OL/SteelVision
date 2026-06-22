@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>检测报告</title>
+    <link href="css/theme.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container report">
+        <h2>检测报告</h2>
+        <div class="report-header">
+            <button class="back-btn" onclick="window.location.href='dashboard.html'">返回仪表板</button>
+            <input type="text" id="report-name" placeholder="请输入报告名称">
+            <button class="backup-btn" onclick="backupReport()">备份报告</button>
+        </div>
+        <div class="report-content">
+            <h3>报告详情</h3>
+            <div class="report-table-container">
+                <table id="report-table">
+                    <thead>
+                        <tr>
+                            <th>项目</th>
+                            <th>值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>检测时间</td>
+                            <td id="report-time"></td>
+                        </tr>
+                        <tr>
+                            <td>缺陷总面积占比</td>
+                            <td id="report-total-defect"></td>
+                        </tr>
+                        <tr>
+                            <td>缺陷一面积占比</td>
+                            <td id="report-defect1"></td>
+                        </tr>
+                        <tr>
+                            <td>缺陷二面积占比</td>
+                            <td id="report-defect2"></td>
+                        </tr>
+                        <tr>
+                            <td>缺陷三面积占比</td>
+                            <td id="report-defect3"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="original-image-box">
+                    <h4>原始图片</h4>
+                    <img id="report-original-img" src="" alt="原始图片">
+                </div>
+            </div>
+            <h3>检测结果图片</h3>
+            <div class="image-container">
+                <div class="image-box">
+                    <h4>all 模型</h4>
+                    <img id="report-processed-all" src="" alt="all 处理后图片">
+                </div>
+                <div class="image-box">
+                    <h4>model1 模型</h4>
+                    <img id="report-processed-model1" src="" alt="model1 处理后图片">
+                </div>
+                <div class="image-box">
+                    <h4>model2 模型</h4>
+                    <img id="report-processed-model2" src="" alt="model2 处理后图片">
+                </div>
+                <div class="image-box">
+                    <h4>model3 模型</h4>
+                    <img id="report-processed-model3" src="" alt="model3 处理后图片">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>

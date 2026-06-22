@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>照片检测应用</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧操作区域 -->
+        <div class="left-panel">
+            <h2>欢迎，<span id="user-display"></span></h2>
+            
+            <div class="upload-section">
+                <input type="file" id="photo-upload" accept="image/*">
+                <button onclick="uploadPhoto()">上传照片</button>
+            </div>
+            <h3>我的照片</h3>
+            <ul id="photo-list"></ul>
+            <div class="action-buttons">
+                <button onclick="deletePhotos()">删除选中照片</button>
+                <button onclick="detectPhotos()">检测选中照片</button>
+            </div>
+        </div>
+
+        <!-- 右侧展示区域 -->
+        <div class="right-panel">
+            <h3>检测结果</h3>
+            <div class="image-display">
+                <div class="image-box">
+                    <h4>原始图片</h4>
+                    <img id="original-img" src="" alt="原始图片">
+                </div>
+                <div class="image-box">
+                    <h4>处理结果</h4>
+                    <img id="processed-img" src="" alt="处理后图片">
+                </div>
+            </div>
+            <div class="detection-options">
+                <button onclick="showDetection('all')">全部内容</button>
+                <button onclick="showDetection('type1')">内容类型1</button>
+                <button onclick="showDetection('type2')">内容类型2</button>
+                <button onclick="showDetection('type3')">内容类型3</button>
+            </div>
+        </div>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>
