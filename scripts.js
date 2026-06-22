@@ -77,6 +77,42 @@ let photos = [];
 let currentIndex = -1;
 let currentModel = 'all';
 
+const MODEL_LABELS = {
+    all: '全部缺陷',
+    model1: '夹杂 / Inclusion',
+    model2: '斑块 / Patches',
+    model3: '划痕 / Scratches'
+};
+
+function formatRatio(value) {
+    return value != null ? `${(value * 100).toFixed(2)}%` : '未计算';
+}
+
+function resetDetectionDisplay() {
+    document.getElementById('original-img').src = '';
+    document.getElementById('processed-img').src = '';
+    setDetectionStatus('');
+}
+
+function selectModel(model) {
+    currentModel = model;
+    const radioButton = document.querySelector(`input[name="model-option"][value="${model}"]`);
+    if (radioButton) radioButton.checked = true;
+}
+
+function saveDetectState(state) {
+    localStorage.setItem('detectState', JSON.stringify(state));
+}
+
+function getProcessedUrl(detectState, model) {
+    return detectState.processedUrls?.[model] || (detectState.model === model ? detectState.processedUrl : '');
+}
+
+function setDetectionStatus(message) {
+    const status = document.getElementById('detection-status');
+    if (status) status.textContent = message || '';
+}
+
 window.onload = function() {
     if (window.location.pathname.includes('dashboard.html')) {
         const user = localStorage.getItem('user');
@@ -92,16 +128,11 @@ window.onload = function() {
         const detectState = JSON.parse(localStorage.getItem('detectState') || '{}');
         if (detectState.photoId) {
             document.getElementById('original-img').src = detectState.originalUrl || '';
-            document.getElementById('processed-img').src = detectState.processedUrl || '';
-            currentModel = detectState.model || 'all';
-            const radioButton = document.querySelector(`input[name="model-option"][value="${currentModel}"]`);
-            if (radioButton) radioButton.checked = true;
+            selectModel(detectState.model || 'all');
+            document.getElementById('processed-img').src = getProcessedUrl(detectState, currentModel) || detectState.processedUrl || '';
         } else {
-            document.getElementById('original-img').src = '';
-            document.getElementById('processed-img').src = '';
-            currentModel = 'all';
-            const allRadio = document.querySelector('input[name="model-option"][value="all"]');
-            if (allRadio) allRadio.checked = true;
+            resetDetectionDisplay();
+            selectModel('all');
         }
 
         const modelRadios = document.querySelectorAll('input[name="model-option"]');
@@ -110,9 +141,8 @@ window.onload = function() {
                 const previewImg = document.getElementById('preview-img');
                 const detectState = JSON.parse(localStorage.getItem('detectState') || '{}');
                 if (!detectState.photoId || detectState.photoId !== previewImg.dataset.id) {
-                    alert('请先检测当前图片');
-                    const allRadio = document.querySelector('input[name="model-option"][value="all"]');
-                    if (allRadio) allRadio.checked = true;
+                    setDetectionStatus('请先检测当前图片');
+                    selectModel(detectState.model || 'all');
                     return;
                 }
                 switchModel(this.value);
@@ -181,23 +211,17 @@ function updatePreview() {
         // 检查检测状态是否匹配当前图片
         const detectState = JSON.parse(localStorage.getItem('detectState') || '{}');
         if (detectState.photoId !== previewImg.dataset.id) {
-            document.getElementById('original-img').src = '';
-            document.getElementById('processed-img').src = '';
+            resetDetectionDisplay();
             localStorage.removeItem('detectState');
-            currentModel = 'all';
-            const allRadio = document.querySelector('input[name="model-option"][value="all"]');
-            if (allRadio) allRadio.checked = true;
+            selectModel('all');
         }
     } else {
         previewImg.src = '';
         previewImg.dataset.id = '';
         previewImg.alt = '无照片';
-        document.getElementById('original-img').src = '';
-        document.getElementById('processed-img').src = '';
+        resetDetectionDisplay();
         localStorage.removeItem('detectState');
-        currentModel = 'all';
-        const allRadio = document.querySelector('input[name="model-option"][value="all"]');
-        if (allRadio) allRadio.checked = true;
+        selectModel('all');
     }
 }
 
@@ -276,11 +300,8 @@ function deletePhoto() {
                 const detectState = JSON.parse(localStorage.getItem('detectState') || '{}');
                 if (detectState.photoId === id) {
                     localStorage.removeItem('detectState');
-                    document.getElementById('original-img').src = '';
-                    document.getElementById('processed-img').src = '';
-                    currentModel = 'all';
-                    const allRadioButton = document.querySelector('input[name="model-option"][value="all"]');
-                    if (allRadioButton) allRadioButton.checked = true;
+                    resetDetectionDisplay();
+                    selectModel('all');
                 }
                 loadPhotos(user);
                 alert('删除成功');
@@ -302,7 +323,8 @@ function detectPhoto() {
         return;
     }
 
-    currentModel = 'all';
+    selectModel('all');
+    setDetectionStatus('检测中...');
     fetch(`/api/detect/${id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -315,28 +337,28 @@ function detectPhoto() {
     .then(data => {
         console.log('检测返回数据:', data);
         if (data.success) {
+            const processedUrls = data.processedUrls || { [currentModel]: data.processedUrl };
             document.getElementById('original-img').src = data.originalUrl;
-            document.getElementById('processed-img').src = data.processedUrl;
-            localStorage.setItem('detectState', JSON.stringify({
+            document.getElementById('processed-img').src = processedUrls[currentModel] || data.processedUrl;
+            saveDetectState({
                 originalUrl: data.originalUrl,
-                processedUrl: data.processedUrl,
+                processedUrl: processedUrls[currentModel] || data.processedUrl,
+                processedUrls,
+                metrics: data.metrics || {},
                 model: currentModel,
                 photoId: id
-            }));
-            alert(`显示 ${currentModel} 模型的检测结果`);
+            });
+            setDetectionStatus(`已显示${MODEL_LABELS[currentModel]}结果`);
         } else {
-            alert('检测失败: ' + (data.message || '未知错误'));
+            setDetectionStatus('检测失败: ' + (data.message || '未知错误'));
         }
     })
     .catch(error => {
         console.error('检测错误:', error);
-        alert('检测失败，请稍后重试');
+        setDetectionStatus('检测失败，请稍后重试');
     });
 
-    const allRadioButton = document.querySelector('input[name="model-option"][value="all"]');
-    if (allRadioButton) {
-        allRadioButton.checked = true;
-    }
+    selectModel('all');
 }
 
 function switchModel(model) {
@@ -347,34 +369,21 @@ function switchModel(model) {
         return;
     }
 
-    currentModel = model;
-    fetch(`/api/detect/${id}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: currentModel })
-    })
-    .then(response => {
-        console.log('模型切换响应状态:', response.status);
-        return response.json();
-    })
-    .then(data => {
-        console.log('模型切换返回数据:', data);
-        if (data.success) {
-            document.getElementById('processed-img').src = data.processedUrl;
-            localStorage.setItem('detectState', JSON.stringify({
-                originalUrl: document.getElementById('original-img').src,
-                processedUrl: data.processedUrl,
-                model: currentModel,
-                photoId: id
-            }));
-            alert(`已切换到 ${model} 模型的检测结果`);
-        } else {
-            alert('模型切换失败: ' + (data.message || '未知错误'));
-        }
-    })
-    .catch(error => {
-        console.error('模型切换错误:', error);
-        alert('模型切换失败，请稍后重试');
+    const detectState = JSON.parse(localStorage.getItem('detectState') || '{}');
+    const processedUrl = getProcessedUrl(detectState, model);
+    if (!processedUrl) {
+        setDetectionStatus('当前图片缺少缓存结果，请重新点击检测');
+        selectModel(detectState.model || 'all');
+        return;
+    }
+
+    selectModel(model);
+    document.getElementById('processed-img').src = processedUrl;
+    setDetectionStatus(`已显示${MODEL_LABELS[model]}结果`);
+    saveDetectState({
+        ...detectState,
+        processedUrl,
+        model
     });
 }
 
@@ -394,40 +403,23 @@ function generateReport() {
 }
 
 function loadReport(photoId) {
-    const models = ['all', 'model1', 'model2', 'model3'];
-    let originalUrl = '';
-    const processedUrls = {};
-    let metrics = {};
+    fetch(`/api/detect/${photoId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'all' })
+    })
+    .then(response => {
+        console.log('报告检测响应状态:', response.status);
+        return response.json();
+    })
+    .then(data => {
+        if (!data.success) {
+            throw new Error(data.message || '检测失败');
+        }
+        const metrics = data.metrics || {};
+        const processedUrls = data.processedUrls || { all: data.processedUrl };
 
-    Promise.all(models.map(model => 
-        fetch(`/api/detect/${photoId}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ model })
-        })
-        .then(response => {
-            console.log(`模型 ${model} 检测响应状态:`, response.status);
-            return response.json();
-        })
-        .then(data => {
-            if (data.success) {
-                if (model === 'all') {
-                    originalUrl = data.originalUrl;
-                    metrics = data.metrics || {};
-                }
-                processedUrls[model] = data.processedUrl;
-            } else {
-                console.error(`模型 ${model} 检测失败:`, data.message);
-                processedUrls[model] = '';
-            }
-        })
-        .catch(error => {
-            console.error(`模型 ${model} 检测错误:`, error);
-            processedUrls[model] = '';
-        })
-    ))
-    .then(() => {
-        document.getElementById('report-original-img').src = originalUrl || '';
+        document.getElementById('report-original-img').src = data.originalUrl || '';
         document.getElementById('report-processed-all').src = processedUrls['all'] || '';
         document.getElementById('report-processed-model1').src = processedUrls['model1'] || '';
         document.getElementById('report-processed-model2').src = processedUrls['model2'] || '';
@@ -435,14 +427,10 @@ function loadReport(photoId) {
 
         const detectionTime = new Date().toLocaleString();
         document.getElementById('report-time').textContent = detectionTime;
-        document.getElementById('report-total-defect').textContent = metrics.totalDefectRatio != null ? 
-            `${(metrics.totalDefectRatio * 100).toFixed(2)}%` : '未计算';
-        document.getElementById('report-defect1').textContent = metrics.defect1Ratio != null ? 
-            `${(metrics.defect1Ratio * 100).toFixed(2)}%` : '未计算';
-        document.getElementById('report-defect2').textContent = metrics.defect2Ratio != null ? 
-            `${(metrics.defect2Ratio * 100).toFixed(2)}%` : '未计算';
-        document.getElementById('report-defect3').textContent = metrics.defect3Ratio != null ? 
-            `${(metrics.defect3Ratio * 100).toFixed(2)}%` : '未计算';
+        document.getElementById('report-total-defect').textContent = formatRatio(metrics.totalDefectRatio);
+        document.getElementById('report-defect1').textContent = formatRatio(metrics.defect1Ratio);
+        document.getElementById('report-defect2').textContent = formatRatio(metrics.defect2Ratio);
+        document.getElementById('report-defect3').textContent = formatRatio(metrics.defect3Ratio);
 
         document.getElementById('report-name').value = detectionTime;
     })
@@ -564,14 +552,10 @@ function loadBackupReport(reportId) {
             if (data.success) {
                 const report = data.report;
                 document.getElementById('report-time').textContent = report.detection_time || '';
-                document.getElementById('report-total-defect').textContent = report.total_defect_ratio != null ? 
-                    `${(report.total_defect_ratio * 100).toFixed(2)}%` : '未计算';
-                document.getElementById('report-defect1').textContent = report.defect1_ratio != null ? 
-                    `${(report.defect1_ratio * 100).toFixed(2)}%` : '未计算';
-                document.getElementById('report-defect2').textContent = report.defect2_ratio != null ? 
-                    `${(report.defect2_ratio * 100).toFixed(2)}%` : '未计算';
-                document.getElementById('report-defect3').textContent = report.defect3_ratio != null ? 
-                    `${(report.defect3_ratio * 100).toFixed(2)}%` : '未计算';
+                document.getElementById('report-total-defect').textContent = formatRatio(report.total_defect_ratio);
+                document.getElementById('report-defect1').textContent = formatRatio(report.defect1_ratio);
+                document.getElementById('report-defect2').textContent = formatRatio(report.defect2_ratio);
+                document.getElementById('report-defect3').textContent = formatRatio(report.defect3_ratio);
                 document.getElementById('report-original-img').src = report.original_image || '';
                 document.getElementById('report-processed-all').src = report.processed_all || '';
                 document.getElementById('report-processed-model1').src = report.processed_model1 || '';

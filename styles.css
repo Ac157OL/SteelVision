@@ -147,9 +147,30 @@ li {
 
 .modelradio-group {
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 10px 16px;
     margin-top: 20px;
     align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.modelradio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.modelradio-group input {
+    width: auto;
+    margin: 0;
+}
+
+.detection-status {
+    min-height: 20px;
+    font-size: 14px;
+    color: #dbeafe;
 }
 
 .container.dashboard .user-bar {

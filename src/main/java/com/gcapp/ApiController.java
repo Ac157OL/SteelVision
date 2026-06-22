@@ -118,6 +118,7 @@ public class ApiController {
                         Map<String, Object> response = success();
                         response.put("originalUrl", result.originalUrl());
                         response.put("processedUrl", result.processedUrl());
+                        response.put("processedUrls", result.processedUrls());
                         response.put("metrics", Map.of(
                                 "totalDefectRatio", result.metrics().totalDefectRatio(),
                                 "defect1Ratio", result.metrics().defect1Ratio(),

@@ -10,6 +10,8 @@ import java.io.ByteArrayOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import javax.imageio.ImageIO;
 
@@ -77,12 +79,23 @@ public class ModelDetectionService {
         BufferedImage inputImage = resize(rgb, inputSize, inputSize, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         int[][] mask = run(inputImage);
         DetectionMetrics metrics = calculateMetrics(mask);
-        BufferedImage rendered = renderMask(rgb, mask, normalizeModelName(modelName));
+        Map<String, String> processedUrls = renderAllMasks(rgb, mask);
+        String selectedModel = normalizeModelName(modelName);
 
         return new DetectionResult(
                 ImageData.jpegDataUrl(toJpeg(rgb)),
-                ImageData.jpegDataUrl(toJpeg(rendered)),
+                processedUrls.get(selectedModel),
+                processedUrls,
                 metrics);
+    }
+
+    private Map<String, String> renderAllMasks(BufferedImage rgb, int[][] mask) throws Exception {
+        Map<String, String> urls = new LinkedHashMap<>();
+        urls.put("all", ImageData.jpegDataUrl(toJpeg(renderMask(rgb, mask, "all"))));
+        urls.put("model1", ImageData.jpegDataUrl(toJpeg(renderMask(rgb, mask, "model1"))));
+        urls.put("model2", ImageData.jpegDataUrl(toJpeg(renderMask(rgb, mask, "model2"))));
+        urls.put("model3", ImageData.jpegDataUrl(toJpeg(renderMask(rgb, mask, "model3"))));
+        return urls;
     }
 
     private int[][] run(BufferedImage inputImage) throws OrtException {

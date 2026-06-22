@@ -34,18 +34,19 @@
                 <h3>检测结果</h3>
                 <img id="original-img" src="" alt="原始图片">
                 <img id="processed-img" src="" alt="处理后图片">
+                <div id="detection-status" class="detection-status" aria-live="polite"></div>
                 <div class="modelradio-group">
                     <label>
-                        <input type="radio" name="model-option" value="all" checked> all
+                        <input type="radio" name="model-option" value="all" checked> 全部缺陷
                     </label>
                     <label>
-                        <input type="radio" name="model-option" value="model1"> model1
+                        <input type="radio" name="model-option" value="model1"> 夹杂 / Inclusion
                     </label>
                     <label>
-                        <input type="radio" name="model-option" value="model2"> model2
+                        <input type="radio" name="model-option" value="model2"> 斑块 / Patches
                     </label>
                     <label>
-                        <input type="radio" name="model-option" value="model3"> model3
+                        <input type="radio" name="model-option" value="model3"> 划痕 / Scratches
                     </label>
                 </div>
             </div>
